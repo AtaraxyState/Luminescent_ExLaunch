@@ -19,9 +19,12 @@
 #include "externals/System/Math.h"
 #include "externals/UnityEngine/Sprite.h"
 
+#include "features/activated_features.h"
+#include "features/battle/battle.h"
 #include "features/field_handlers/field_handlers.h"
 #include "features/side_handlers/side_handlers.h"
 
+#include "data/features.h"
 #include "data/field_effects.h"
 #include "data/side_effects.h"
 #include "data/types.h"
@@ -328,13 +331,18 @@ HOOK_DEFINE_INLINE(BattleViewUISystem_OnUpdate) {
                 : "=w"(deltaTime)
                 );
 
-        // Add BUISituation OnUpdate
-        auto situationUI = getSituationUI(viewUISys);
-        situationUI->virtual_OnUpdate(deltaTime);
+        if (IsActivatedBattleFeature(array_index(BATTLE_FEATURES, "Battle Situation"))) {
+            // Add BUISituation OnUpdate
+            auto situationUI = getSituationUI(viewUISys);
+            situationUI->virtual_OnUpdate(deltaTime);
 
-        // Add BUISituationDetail OnUpdate
-        auto situationDetailUI = getSituationDetailUI(viewUISys);
-        situationDetailUI->virtual_OnUpdate(deltaTime);
+            // Add BUISituationDetail OnUpdate
+            auto situationDetailUI = getSituationDetailUI(viewUISys);
+            situationDetailUI->virtual_OnUpdate(deltaTime);
+        }
+
+        if (IsActivatedBattleFeature(array_index(BATTLE_FEATURES, "In-Fight Weather")))
+            InFightWeather_OnUpdate(deltaTime);
 
         // Overwrite
         ctx->X[8] = (uint64_t)viewUISys->fields._autoPilot;
@@ -788,9 +796,18 @@ HOOK_DEFINE_REPLACE(BUISituationDetail_SetFieldStatus) {
 };
 
 
+// Shared by "Battle Situation" and "In-Fight Weather": installs the inline hook only once.
+void InstallHooks_BattleViewUISystem_OnUpdate() {
+    static bool installed = false;
+    if (installed)
+        return;
+    installed = true;
+    BattleViewUISystem_OnUpdate::InstallAtOffset(0x01e79c04);
+}
+
 void exl_battle_situation_main() {
     // Add more to OnUpdate
-    BattleViewUISystem_OnUpdate::InstallAtOffset(0x01e79c04);
+    InstallHooks_BattleViewUISystem_OnUpdate();
 
     // Rewrite methods
     BUISituation_Initialize::InstallAtOffset(0x01d22cb0);

@@ -9,6 +9,17 @@ static bool ACTIVATED_KEY_ITEM_FEATURES[KEY_ITEM_FEATURE_COUNT];
 static bool ACTIVATED_SAVE_FEATURES[SAVE_FEATURE_COUNT];
 static bool ACTIVATED_SMALL_PATCH_FEATURES[SMALL_PATCH_FEATURE_COUNT];
 static bool ACTIVATED_BATTLE_FEATURES[BATTLE_FEATURE_COUNT];
+static bool EXPLICITLY_DISABLED_BATTLE_FEATURES[BATTLE_FEATURE_COUNT];
+
+void SetExplicitlyDisabledBattleFeature(int feature)
+{
+    EXPLICITLY_DISABLED_BATTLE_FEATURES[feature] = true;
+}
+
+bool IsBattleFeatureExplicitlyDisabled(int feature)
+{
+    return EXPLICITLY_DISABLED_BATTLE_FEATURES[feature];
+}
 
 void DisableFeatures()
 {
@@ -49,6 +60,8 @@ void DisableSmallPatchFeatures()
 void DisableBattleFeatures()
 {
     for (bool & i : ACTIVATED_BATTLE_FEATURES)
+        i = false;
+    for (bool & i : EXPLICITLY_DISABLED_BATTLE_FEATURES)
         i = false;
 }
 

@@ -15,4 +15,11 @@ void exl_battle_features_main() {
         exl_side_handlers_main();
     if (IsActivatedBattleFeature(array_index(BATTLE_FEATURES, "Battle Situation")))
         exl_battle_situation_main();
+
+    // InFightWeather is on by default, even if Lumi's features.json doesn't list it.
+    // Set "In-Fight Weather": false under "BattleFeatures" to turn it off.
+    if (!IsBattleFeatureExplicitlyDisabled(array_index(BATTLE_FEATURES, "In-Fight Weather"))) {
+        SetActivatedBattleFeature(array_index(BATTLE_FEATURES, "In-Fight Weather"));
+        exl_infight_weather_main();
+    }
 }

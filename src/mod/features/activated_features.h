@@ -64,3 +64,7 @@ bool IsActivatedSmallPatchFeature(int feature);
 
 // Check if a given battle feature is enabled.
 bool IsActivatedBattleFeature(int feature);
+
+// Battle features set to false in features.json (as opposed to simply missing from it).
+void SetExplicitlyDisabledBattleFeature(int feature);
+bool IsBattleFeatureExplicitlyDisabled(int feature);

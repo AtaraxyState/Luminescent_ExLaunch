@@ -129,6 +129,7 @@ static constexpr const char* BATTLE_FEATURES[] = {
     "Field Handlers",
     "Side Handlers",
     "Battle Situation",
+    "In-Fight Weather",
 };
 
 constexpr int BATTLE_FEATURE_COUNT = sizeof(BATTLE_FEATURES) / sizeof(BATTLE_FEATURES[0]);

@@ -61,6 +61,8 @@ void LoadFeaturesFromJSON(nn::json j) {
         if (j.at("BattleFeatures").contains(BATTLE_FEATURES[i])) {
             if (j.at("BattleFeatures")[BATTLE_FEATURES[i]].get<bool>()) {
                 SetActivatedBattleFeature(i);
+            } else {
+                SetExplicitlyDisabledBattleFeature(i);
             }
         }
     }
